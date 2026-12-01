@@ -1,0 +1,1765 @@
+{
+ "System": {
+  "actions": {
+   "-10": {
+    "name": "Add to",
+    "params": [
+     {
+      "id": 0,
+      "name": "Variable",
+      "samples": [
+       "NextScheduleTime",
+       "kills",
+       "swirlangle"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Value",
+      "samples": [
+       "Interval",
+       "1",
+       "50 * dt + (swirlangle * dt / 5)"
+      ]
+     }
+    ],
+    "seen": 308
+   },
+   "-11": {
+    "name": "Subtract from",
+    "params": [
+     {
+      "id": 0,
+      "name": "Variable",
+      "samples": [
+       "health",
+       "Rockets",
+       "Score"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Value",
+      "samples": [
+       "(Player.hurting / 5) * dt",
+       "1",
+       "2"
+      ]
+     }
+    ],
+    "seen": 56
+   },
+   "-12": {
+    "name": "Set group active",
+    "params": [
+     {
+      "id": 0,
+      "name": "Group name",
+      "samples": [
+       "\"Mobile controls\"",
+       "\"Host\"",
+       "\"Peer\""
+      ]
+     },
+     {
+      "id": 1,
+      "name": "State",
+      "samples": [
+       "1"
+      ]
+     }
+    ],
+    "seen": 116
+   },
+   "-13": {
+    "name": "Set time scale",
+    "params": [
+     {
+      "id": 0,
+      "name": "Time scale",
+      "samples": []
+     }
+    ],
+    "seen": 31
+   },
+   "-14": {
+    "name": "Set object time scale",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Time scale",
+      "samples": []
+     }
+    ],
+    "seen": 14
+   },
+   "-16": {
+    "name": "Wait",
+    "params": [
+     {
+      "id": 0,
+      "name": "Seconds",
+      "samples": [
+       "1.0",
+       "0.5",
+       "1.5"
+      ]
+     }
+    ],
+    "seen": 285
+   },
+   "-17": {
+    "name": "Set layer scale",
+    "params": [
+     {
+      "id": 0,
+      "name": "Layer",
+      "samples": [
+       "\"Game\"",
+       "\"CloudShadows\"",
+       "\"TorchLight\""
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Scale",
+      "samples": [
+       "1.4 - MouseSprite.mdistance / 1200",
+       "LayerScale(\"Game\")",
+       "lerp(LayerScale(\"Background\"), IntendedScale, 0.01)"
+      ]
+     }
+    ],
+    "seen": 58
+   },
+   "-18": {
+    "name": "Set layer opacity",
+    "params": [
+     {
+      "id": 0,
+      "name": "Layer",
+      "samples": [
+       "\"TransitionOut\"",
+       "\"Transition\"",
+       "\"Sky\""
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Opacity",
+      "samples": [
+       "0",
+       "lerp(100, 0, (time - startTime) / 2)",
+       "LayerOpacity(\"TransitionOut\") + dt * 35"
+      ]
+     }
+    ],
+    "seen": 9
+   },
+   "-2": {
+    "name": "Go to layout",
+    "params": [
+     {
+      "id": 0,
+      "name": "Layout",
+      "samples": [
+       "Game",
+       "Title",
+       "Layout 1"
+      ]
+     }
+    ],
+    "seen": 51
+   },
+   "-20": {
+    "name": "Set layout scale",
+    "params": [
+     {
+      "id": 0,
+      "name": "Scale",
+      "samples": [
+       "InitialScale * (TouchCurrentDistance / TouchStartDistance)",
+       "LayoutScale - 0.1",
+       "LayoutScale + 0.1"
+      ]
+     }
+    ],
+    "seen": 3
+   },
+   "-21": {
+    "name": "Reset global variables",
+    "params": [],
+    "seen": 9
+   },
+   "-22": {
+    "name": "Set layout angle",
+    "params": [
+     {
+      "id": 0,
+      "name": "Angle",
+      "samples": [
+       "angle(player.X, player.Y, sprite2.X, sprite2.Y) - 90",
+       "InitialAngle - (TouchCurrentAngle - TouchStartAngle)"
+      ]
+     }
+    ],
+    "seen": 2
+   },
+   "-24": {
+    "name": "Stop loop",
+    "params": [],
+    "seen": 1
+   },
+   "-25": {
+    "name": "Go to layout (by name)",
+    "params": [
+     {
+      "id": 0,
+      "name": "Layout",
+      "samples": [
+       "\"Start\""
+      ]
+     }
+    ],
+    "seen": 13
+   },
+   "-26": {
+    "name": "Restart layout",
+    "params": [],
+    "seen": 16
+   },
+   "-27": {
+    "name": "Snapshot canvas",
+    "params": [
+     {
+      "id": 0,
+      "name": "Format",
+      "samples": [
+       "0"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "JPEG quality",
+      "samples": [
+       "75"
+      ]
+     }
+    ],
+    "seen": 1
+   },
+   "-29": {
+    "name": "Set layout effect enabled",
+    "params": [
+     {
+      "id": 0,
+      "name": "Mode",
+      "samples": [
+       "0",
+       "1"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Effect",
+      "samples": [
+       "\"RadialBlur\"",
+       "\"Tint\"",
+       "\"Swirl\""
+      ]
+     }
+    ],
+    "seen": 18
+   },
+   "-3": {
+    "name": "Create object",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object to create",
+      "samples": [
+       "FrequencyBin",
+       "Monster",
+       "Raindrop"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Layer",
+      "samples": [
+       "0",
+       "\"Monsters\"",
+       "\"RainDrops\""
+      ]
+     },
+     {
+      "id": 2,
+      "name": "X",
+      "samples": [
+       "loopindex * WindowWidth / FrequencyBinCount",
+       "random(LayoutWidth)",
+       "0"
+      ]
+     },
+     {
+      "id": 3,
+      "name": "Y",
+      "samples": [
+       "0",
+       "random(LayoutHeight)",
+       "random(1024)"
+      ]
+     }
+    ],
+    "seen": 670
+   },
+   "-30": {
+    "name": "Set layer effect enabled",
+    "params": [
+     {
+      "id": 0,
+      "name": "Layer",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Mode",
+      "samples": []
+     },
+     {
+      "id": 2,
+      "name": "Effect",
+      "samples": []
+     }
+    ],
+    "seen": 3
+   },
+   "-31": {
+    "name": "Set layout effect parameter",
+    "params": [
+     {
+      "id": 0,
+      "name": "Effect",
+      "samples": [
+       "\"RadialBlur\"",
+       "\"Tint\"",
+       "\"Swirl\""
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Parameter index",
+      "samples": [
+       "0",
+       "1",
+       "2"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "Value",
+      "samples": [
+       "(Player.Sine.Value + 60) * (Player.hurting / 100)",
+       "100 - (Player.hurting / 200) * (100 - (LayerOpacity(\"TransitionOut\")))",
+       "swirlangle"
+      ]
+     }
+    ],
+    "seen": 12
+   },
+   "-34": {
+    "name": "Set layer background color",
+    "params": [
+     {
+      "id": 0,
+      "name": "Layer",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Color",
+      "samples": []
+     }
+    ],
+    "seen": 1
+   },
+   "-36": {
+    "name": "Save",
+    "params": [
+     {
+      "id": 0,
+      "name": "Slot",
+      "samples": [
+       "\"mysave\""
+      ]
+     }
+    ],
+    "seen": 2
+   },
+   "-37": {
+    "name": "Load",
+    "params": [
+     {
+      "id": 0,
+      "name": "Slot",
+      "samples": [
+       "\"mysave\""
+      ]
+     }
+    ],
+    "seen": 2
+   },
+   "-4": {
+    "name": "Set layer visible",
+    "params": [
+     {
+      "id": 0,
+      "name": "Layer",
+      "samples": [
+       "\"Touch controls\"",
+       "\"Transition\"",
+       "\"TransitionOut\""
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Visibility",
+      "samples": [
+       "0",
+       "1"
+      ]
+     }
+    ],
+    "seen": 112
+   },
+   "-45": {
+    "name": "Reset persisted objects",
+    "params": [],
+    "seen": 1
+   },
+   "-46": {
+    "name": "Recreate initial objects",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "From X",
+      "samples": []
+     },
+     {
+      "id": 2,
+      "name": "From Y",
+      "samples": []
+     },
+     {
+      "id": 3,
+      "name": "To X",
+      "samples": []
+     },
+     {
+      "id": 4,
+      "name": "To Y",
+      "samples": []
+     }
+    ],
+    "seen": 7
+   },
+   "-5": {
+    "name": "Scroll to X",
+    "params": [
+     {
+      "id": 0,
+      "name": "X",
+      "samples": [
+       "scrollx - SCROLLSPEED * dt",
+       "scrollx + SCROLLSPEED * dt"
+      ]
+     }
+    ],
+    "seen": 2
+   },
+   "-50": {
+    "name": "Sort Z order",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Instance variable",
+      "samples": []
+     }
+    ],
+    "seen": 1
+   },
+   "-6": {
+    "name": "Scroll to Y",
+    "params": [
+     {
+      "id": 0,
+      "name": "Y",
+      "samples": [
+       "scrolly - SCROLLSPEED * dt",
+       "scrolly + SCROLLSPEED * dt"
+      ]
+     }
+    ],
+    "seen": 2
+   },
+   "-7": {
+    "name": "Scroll to position",
+    "params": [
+     {
+      "id": 0,
+      "name": "X",
+      "samples": [
+       "(Player.X + MouseSprite.X) / 2",
+       "Player.X",
+       "WindowWidth / 2"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Y",
+      "samples": [
+       "(Player.Y + MouseSprite.Y) / 2",
+       "Scroller.Y",
+       "WindowHeight / 2"
+      ]
+     }
+    ],
+    "seen": 8
+   },
+   "-8": {
+    "name": "Scroll to object",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": [
+       "Background3",
+       "CatapultBlock",
+       "Pig"
+      ]
+     }
+    ],
+    "seen": 3
+   },
+   "-9": {
+    "name": "Set value",
+    "params": [
+     {
+      "id": 0,
+      "name": "Variable",
+      "samples": [
+       "FrequencyBinCount",
+       "CurrentScheduleTime",
+       "IsPlaying"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Value",
+      "samples": [
+       "Audio.AnalyserFreqBinCount(\"audio\", 0)",
+       "Audio.CurrentTime + ScheduleAhead",
+       "\"every\""
+      ]
+     }
+    ],
+    "seen": 1901
+   }
+  },
+  "conditions": {
+   "-1": {
+    "name": "Every tick",
+    "params": [],
+    "seen": 200
+   },
+   "-10": {
+    "name": "For",
+    "params": [
+     {
+      "id": 0,
+      "name": "Name",
+      "samples": [
+       "\"x\"",
+       "\"y\""
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Start index",
+      "samples": [
+       "0"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "End index",
+      "samples": [
+       "800 / Sprite.Pathfinding.CellSize",
+       "600 / Sprite.Pathfinding.CellSize"
+      ]
+     }
+    ],
+    "seen": 29
+   },
+   "-11": {
+    "name": "For Each",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": [
+       "FrequencyBin",
+       "Sprite",
+       "Monster"
+      ]
+     }
+    ],
+    "seen": 140
+   },
+   "-12": {
+    "name": "Repeat",
+    "params": [
+     {
+      "id": 0,
+      "name": "Count",
+      "samples": [
+       "FrequencyBinCount",
+       "2",
+       "200"
+      ]
+     }
+    ],
+    "seen": 37
+   },
+   "-13": {
+    "name": "Pick nth instance",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": [
+       "BladeEnemy",
+       "BugEnemy",
+       "UnitSelectionBox"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Instance",
+      "samples": [
+       "random(BladeEnemy.Count)",
+       "random(BugEnemy.Count)",
+       "loopindex"
+      ]
+     }
+    ],
+    "seen": 5
+   },
+   "-14": {
+    "name": "Compare variable",
+    "params": [
+     {
+      "id": 0,
+      "name": "Variable",
+      "samples": [
+       "IsPlaying",
+       "NextScheduleTime",
+       "ControlMethod"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Comparison",
+      "samples": [
+       "0",
+       "2",
+       "4"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "Value",
+      "samples": [
+       "\"every\"",
+       "\"scheduled\"",
+       "CurrentScheduleTime"
+      ]
+     }
+    ],
+    "seen": 1675
+   },
+   "-15": {
+    "name": "Is group active",
+    "params": [
+     {
+      "id": 0,
+      "name": "Group name",
+      "samples": []
+     }
+    ],
+    "seen": 2
+   },
+   "-16": {
+    "name": "Pick random instance",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": [
+       "Boink",
+       "Turret",
+       "Enemy"
+      ]
+     }
+    ],
+    "seen": 6
+   },
+   "-19": {
+    "name": "Pick all",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": []
+     }
+    ],
+    "seen": 11
+   },
+   "-2": {
+    "name": "On start of layout",
+    "params": [],
+    "seen": 386
+   },
+   "-20": {
+    "name": "Is on mobile device",
+    "params": [],
+    "seen": 2
+   },
+   "-21": {
+    "name": "Is between values",
+    "params": [
+     {
+      "id": 0,
+      "name": "Value",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Lower bound",
+      "samples": []
+     },
+     {
+      "id": 2,
+      "name": "Upper bound",
+      "samples": []
+     }
+    ],
+    "seen": 1
+   },
+   "-22": {
+    "name": "Else",
+    "params": [],
+    "seen": 605
+   },
+   "-23": {
+    "name": "While",
+    "params": [],
+    "seen": 2
+   },
+   "-24": {
+    "name": "For Each (ordered)",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": [
+       "Sprite"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Expression",
+      "samples": [
+       "Sprite.Y"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "Order",
+      "samples": [
+       "1"
+      ]
+     }
+    ],
+    "seen": 25
+   },
+   "-26": {
+    "name": "On canvas snapshot",
+    "params": [],
+    "seen": 1
+   },
+   "-27": {
+    "name": "Effects are supported",
+    "params": [],
+    "seen": 13
+   },
+   "-28": {
+    "name": "On save complete",
+    "params": [],
+    "seen": 2
+   },
+   "-29": {
+    "name": "On load complete",
+    "params": [],
+    "seen": 2
+   },
+   "-3": {
+    "name": "On end of layout",
+    "params": [],
+    "seen": 16
+   },
+   "-30": {
+    "name": "On load failed",
+    "params": [],
+    "seen": 1
+   },
+   "-33": {
+    "name": "Pick by comparison",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Expression",
+      "samples": []
+     },
+     {
+      "id": 2,
+      "name": "Comparison",
+      "samples": []
+     },
+     {
+      "id": 3,
+      "name": "Value",
+      "samples": []
+     }
+    ],
+    "seen": 14
+   },
+   "-34": {
+    "name": "Pick by evaluate",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Expression",
+      "samples": []
+     }
+    ],
+    "seen": 88
+   },
+   "-36": {
+    "name": "Pick overlapping point",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": [
+       "Family1",
+       "Tank1Base"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "X",
+      "samples": [
+       "Sprite.X - 22",
+       "Sprite.X + 22",
+       "Sprite.X"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "Y",
+      "samples": [
+       "Sprite.Y",
+       "Sprite.Y - 22",
+       "Sprite.Y + 22"
+      ]
+     }
+    ],
+    "seen": 7
+   },
+   "-4": {
+    "name": "Trigger once while true",
+    "params": [],
+    "seen": 353
+   },
+   "-6": {
+    "name": "Every X seconds",
+    "params": [
+     {
+      "id": 0,
+      "name": "Interval (seconds)",
+      "samples": [
+       "0.1",
+       "Interval",
+       "1.0"
+      ]
+     }
+    ],
+    "seen": 106
+   },
+   "-7": {
+    "name": "Compare time",
+    "params": [
+     {
+      "id": 0,
+      "name": "Comparison",
+      "samples": [
+       "2",
+       "5",
+       "4"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Time (seconds)",
+      "samples": [
+       "startTime + 2",
+       "startTime + 3.75",
+       "startTime + 6.25"
+      ]
+     }
+    ],
+    "seen": 14
+   },
+   "-8": {
+    "name": "Compare two values",
+    "params": [
+     {
+      "id": 0,
+      "name": "First value",
+      "samples": [
+       "renderer",
+       "distance(Monster.X, Monster.Y, Player.X, Player.Y)",
+       "distance(Player.X, Player.Y, Monster.X, Monster.Y)"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Comparison",
+      "samples": [
+       "1",
+       "2",
+       "0"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "Second value",
+      "samples": [
+       "\"webgl\"",
+       "300",
+       "200"
+      ]
+     }
+    ],
+    "seen": 428
+   },
+   "-9": {
+    "name": "Layer is visible",
+    "params": [
+     {
+      "id": 0,
+      "name": "Layer",
+      "samples": []
+     }
+    ],
+    "seen": 26
+   }
+  }
+ },
+ "common": {
+  "actions": {
+   "-1": {
+    "name": "Set X",
+    "params": [
+     {
+      "id": 0,
+      "name": "X",
+      "samples": [
+       "ScrollX + (Self.rx - ScrollX) * (1.0 + Self.rh / 100.0)",
+       "LayoutWidth - 30",
+       "30"
+      ]
+     }
+    ],
+    "seen": 123
+   },
+   "-10": {
+    "name": "Set value",
+    "params": [
+     {
+      "id": 0,
+      "name": "Instance variable",
+      "samples": [
+       "binNumber",
+       "mangle",
+       "mdistance"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Value",
+      "samples": [
+       "loopindex",
+       "angle(Player.X, Player.Y, Mouse.X(\"Game\"), Mouse.Y(\"Game\"))",
+       "clamp(distance(Player.X, Player.Y, Mouse.X(\"Game\"), Mouse.Y(\"Game\")), 110, 600)"
+      ]
+     }
+    ],
+    "seen": 455
+   },
+   "-11": {
+    "name": "Add to",
+    "params": [
+     {
+      "id": 0,
+      "name": "Instance variable",
+      "samples": [
+       "mytime",
+       "ClickCount",
+       "deaths"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Value",
+      "samples": [
+       "dt",
+       "1"
+      ]
+     }
+    ],
+    "seen": 44
+   },
+   "-12": {
+    "name": "Subtract from",
+    "params": [
+     {
+      "id": 0,
+      "name": "Instance variable",
+      "samples": [
+       "health",
+       "rh",
+       "mag"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Value",
+      "samples": [
+       "266 * dt",
+       "250.0 * dt",
+       "1"
+      ]
+     }
+    ],
+    "seen": 49
+   },
+   "-13": {
+    "name": "Set boolean",
+    "params": [
+     {
+      "id": 0,
+      "name": "Instance variable",
+      "samples": [
+       "IsOnGround",
+       "IsFalling",
+       "shooting"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Value",
+      "samples": [
+       "0",
+       "1"
+      ]
+     }
+    ],
+    "seen": 263
+   },
+   "-15": {
+    "name": "Set visible",
+    "params": [
+     {
+      "id": 0,
+      "name": "Visibility",
+      "samples": [
+       "0",
+       "1"
+      ]
+     }
+    ],
+    "seen": 254
+   },
+   "-16": {
+    "name": "Set opacity",
+    "params": [
+     {
+      "id": 0,
+      "name": "Opacity",
+      "samples": [
+       "(100 - LayerOpacity(\"Transition\")) / 2",
+       "Laser.Opacity",
+       "100"
+      ]
+     }
+    ],
+    "seen": 192
+   },
+   "-17": {
+    "name": "Move forward",
+    "params": [
+     {
+      "id": 0,
+      "name": "Distance",
+      "samples": [
+       "12"
+      ]
+     }
+    ],
+    "seen": 5
+   },
+   "-18": {
+    "name": "Rotate clockwise",
+    "params": [
+     {
+      "id": 0,
+      "name": "Degrees",
+      "samples": [
+       "125 * dt",
+       "random(-30, 30)",
+       "random(-15, 15)"
+      ]
+     }
+    ],
+    "seen": 9
+   },
+   "-19": {
+    "name": "Rotate counter-clockwise",
+    "params": [
+     {
+      "id": 0,
+      "name": "Degrees",
+      "samples": [
+       "125 * dt"
+      ]
+     }
+    ],
+    "seen": 2
+   },
+   "-2": {
+    "name": "Set Y",
+    "params": [
+     {
+      "id": 0,
+      "name": "Y",
+      "samples": [
+       "400 - Audio.AnalyserFreqBinAt(\"audio\", 0, FrequencyBin.binNumber) * 1.5",
+       "Self.Y + 50 * dt",
+       "ScrollY + (Self.ry - ScrollY) * (1.0 + Self.rh / 100.0)"
+      ]
+     }
+    ],
+    "seen": 64
+   },
+   "-20": {
+    "name": "Rotate toward angle",
+    "params": [
+     {
+      "id": 0,
+      "name": "Degrees",
+      "samples": [
+       "FriendlyTurrets.Turret.RotateSpeed * dt",
+       "EnemyTurrets.Turret.RotateSpeed * dt"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Angle",
+      "samples": [
+       "FriendlyBases.Angle",
+       "EnemyBases.Angle"
+      ]
+     }
+    ],
+    "seen": 2
+   },
+   "-21": {
+    "name": "Rotate toward position",
+    "params": [
+     {
+      "id": 0,
+      "name": "Degrees",
+      "samples": [
+       "(300 - distance(Monster.X, Monster.Y, Player.X, Player.Y)) * dt",
+       "1",
+       "125 * dt"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "X",
+      "samples": [
+       "Player.X",
+       "Touch.X"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "Y",
+      "samples": [
+       "Player.Y",
+       "Touch.Y"
+      ]
+     }
+    ],
+    "seen": 5
+   },
+   "-22": {
+    "name": "Set angle toward position",
+    "params": [
+     {
+      "id": 0,
+      "name": "X",
+      "samples": [
+       "Mouse.X",
+       "Player.X",
+       "ScrollX"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Y",
+      "samples": [
+       "Mouse.Y",
+       "Player.Y",
+       "ScrollY"
+      ]
+     }
+    ],
+    "seen": 32
+   },
+   "-23": {
+    "name": "Move at angle",
+    "params": [
+     {
+      "id": 0,
+      "name": "Angle",
+      "samples": [
+       "self.ia + lerp(self.da, -self.da, prog)",
+       "angle(Player.X, Player.Y, Touch.X, Touch.Y)",
+       "Self.Angle + 180"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Distance",
+      "samples": [
+       "self.dist",
+       "300 * dt",
+       "min(distance(Touch.X, Touch.Y, CatapultBlock.X, CatapultBlock.Y) / 3, 45)"
+      ]
+     }
+    ],
+    "seen": 15
+   },
+   "-24": {
+    "name": "Move to top",
+    "params": [],
+    "seen": 72
+   },
+   "-25": {
+    "name": "Move to bottom",
+    "params": [],
+    "seen": 42
+   },
+   "-26": {
+    "name": "Move to layer",
+    "params": [
+     {
+      "id": 0,
+      "name": "Layer",
+      "samples": [
+       "\"Game\"",
+       "\"Lasers\"",
+       "\"Info\""
+      ]
+     }
+    ],
+    "seen": 35
+   },
+   "-27": {
+    "name": "Set effect enabled",
+    "params": [
+     {
+      "id": 0,
+      "name": "Mode",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Effect",
+      "samples": []
+     }
+    ],
+    "seen": 5
+   },
+   "-28": {
+    "name": "Set effect parameter",
+    "params": [
+     {
+      "id": 0,
+      "name": "Effect",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Parameter index",
+      "samples": []
+     },
+     {
+      "id": 2,
+      "name": "Value",
+      "samples": []
+     }
+    ],
+    "seen": 161
+   },
+   "-29": {
+    "name": "Move to object",
+    "params": [
+     {
+      "id": 0,
+      "name": "Where",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Object",
+      "samples": []
+     }
+    ],
+    "seen": 22
+   },
+   "-3": {
+    "name": "Set position",
+    "params": [
+     {
+      "id": 0,
+      "name": "X",
+      "samples": [
+       "Player.X + cos(MouseSprite.mangle) * MouseSprite.mdistance",
+       "Self.X + random(-6, 6)",
+       "random(LayoutWidth)"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Y",
+      "samples": [
+       "Player.Y + sin(MouseSprite.mangle) * MouseSprite.mdistance",
+       "Self.Y + random(-6, 6)",
+       "random(LayoutHeight)"
+      ]
+     }
+    ],
+    "seen": 163
+   },
+   "-30": {
+    "name": "Set from JSON",
+    "params": [
+     {
+      "id": 0,
+      "name": "JSON",
+      "samples": []
+     }
+    ],
+    "seen": 1
+   },
+   "-4": {
+    "name": "Set position to another object",
+    "params": [
+     {
+      "id": 0,
+      "name": "Object",
+      "samples": [
+       "PlayerGun",
+       "PlayerGunReflection",
+       "MouseSprite"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Image point (optional)",
+      "samples": [
+       "1",
+       "0"
+      ]
+     }
+    ],
+    "seen": 39
+   },
+   "-5": {
+    "name": "Set width",
+    "params": [
+     {
+      "id": 0,
+      "name": "Width",
+      "samples": [
+       "distance(Self.X, Self.Y, MouseSprite.X, MouseSprite.Y)",
+       "distance(Self.X, Self.Y, ScrollX, ScrollY) * Self.rh / 333.0 + 5.0",
+       "distance(PeerLaser.X, PeerLaser.Y, Peer.lookatx, Peer.lookaty)"
+      ]
+     }
+    ],
+    "seen": 34
+   },
+   "-6": {
+    "name": "Set height",
+    "params": [
+     {
+      "id": 0,
+      "name": "Height",
+      "samples": [
+       "200 + Audio.AnalyserPeakLevel(\"audio\", 0) * 4",
+       "200 + Audio.AnalyserRMSLevel(\"audio\", 0) * 4",
+       "200 + Audio.AnalyserPeakLevel(\"mic\", 0) * 4"
+      ]
+     }
+    ],
+    "seen": 16
+   },
+   "-7": {
+    "name": "Set size",
+    "params": [
+     {
+      "id": 0,
+      "name": "Width",
+      "samples": [
+       "Mouse.X - Self.X",
+       "9patch.Width",
+       "WindowWidth / FrequencyBinCount"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Height",
+      "samples": [
+       "Mouse.Y - Self.Y",
+       "9patch.Height",
+       "200"
+      ]
+     }
+    ],
+    "seen": 54
+   },
+   "-8": {
+    "name": "Set angle",
+    "params": [
+     {
+      "id": 0,
+      "name": "Angle",
+      "samples": [
+       "270",
+       "-90",
+       "MouseSprite.mangle"
+      ]
+     }
+    ],
+    "seen": 102
+   },
+   "-9": {
+    "name": "Destroy",
+    "params": [],
+    "seen": 558
+   }
+  },
+  "conditions": {
+   "-1": {
+    "name": "Compare X",
+    "params": [
+     {
+      "id": 0,
+      "name": "Comparison",
+      "samples": [
+       "2",
+       "4",
+       "3"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "X co-ordinate",
+      "samples": [
+       "0",
+       "LayoutWidth",
+       "Touch.X"
+      ]
+     }
+    ],
+    "seen": 147
+   },
+   "-10": {
+    "name": "Compare opacity",
+    "params": [
+     {
+      "id": 0,
+      "name": "Comparison",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Opacity",
+      "samples": []
+     }
+    ],
+    "seen": 8
+   },
+   "-13": {
+    "name": "Is between angles",
+    "params": [
+     {
+      "id": 0,
+      "name": "First angle",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Second angle",
+      "samples": []
+     }
+    ],
+    "seen": 3
+   },
+   "-14": {
+    "name": "Pick by unique ID",
+    "params": [
+     {
+      "id": 0,
+      "name": "Unique ID",
+      "samples": [
+       "Function.Param(0)",
+       "3",
+       "FriendlyTurrets.BaseUID"
+      ]
+     }
+    ],
+    "seen": 263
+   },
+   "-15": {
+    "name": "Pick nearest/furthest",
+    "params": [
+     {
+      "id": 0,
+      "name": "Which",
+      "samples": [
+       "0"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "X",
+      "samples": [
+       "Mouse.X"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "Y",
+      "samples": [
+       "Mouse.Y"
+      ]
+     }
+    ],
+    "seen": 11
+   },
+   "-16": {
+    "name": "Is on layer",
+    "params": [
+     {
+      "id": 0,
+      "name": "Layer",
+      "samples": []
+     }
+    ],
+    "seen": 17
+   },
+   "-17": {
+    "name": "Pick top/bottom",
+    "params": [
+     {
+      "id": 0,
+      "name": "Which",
+      "samples": []
+     }
+    ],
+    "seen": 1
+   },
+   "-18": {
+    "name": "On created",
+    "params": [],
+    "seen": 120
+   },
+   "-19": {
+    "name": "On destroyed",
+    "params": [],
+    "seen": 7
+   },
+   "-2": {
+    "name": "Compare Y",
+    "params": [
+     {
+      "id": 0,
+      "name": "Comparison",
+      "samples": [
+       "4",
+       "2",
+       "5"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Y co-ordinate",
+      "samples": [
+       "ViewportBottom(\"Game\")",
+       "Scroller.Y",
+       "Player.Y"
+      ]
+     }
+    ],
+    "seen": 110
+   },
+   "-3": {
+    "name": "Is on-screen",
+    "params": [],
+    "seen": 86
+   },
+   "-4": {
+    "name": "Is outside layout",
+    "params": [],
+    "seen": 44
+   },
+   "-5": {
+    "name": "Compare width",
+    "params": [
+     {
+      "id": 0,
+      "name": "Comparison",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Width",
+      "samples": []
+     }
+    ],
+    "seen": 3
+   },
+   "-6": {
+    "name": "Compare height",
+    "params": [
+     {
+      "id": 0,
+      "name": "Comparison",
+      "samples": []
+     },
+     {
+      "id": 1,
+      "name": "Height",
+      "samples": []
+     }
+    ],
+    "seen": 5
+   },
+   "-7": {
+    "name": "Compare instance variable",
+    "params": [
+     {
+      "id": 0,
+      "name": "Instance variable",
+      "samples": [
+       "fxname",
+       "effect",
+       "direction"
+      ]
+     },
+     {
+      "id": 1,
+      "name": "Comparison",
+      "samples": [
+       "0",
+       "3",
+       "2"
+      ]
+     },
+     {
+      "id": 2,
+      "name": "Value",
+      "samples": [
+       "\"music\"",
+       "\"lowpass\"",
+       "\"highpass\""
+      ]
+     }
+    ],
+    "seen": 478
+   },
+   "-8": {
+    "name": "Is boolean instance variable set",
+    "params": [
+     {
+      "id": 0,
+      "name": "Instance variable",
+      "samples": [
+       "IsOnGround",
+       "IsFalling",
+       "reloaded"
+      ]
+     }
+    ],
+    "seen": 329
+   },
+   "-9": {
+    "name": "Is visible",
+    "params": [],
+    "seen": 29
+   }
+  }
+ }
+}

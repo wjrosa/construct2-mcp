@@ -1,0 +1,35 @@
+[project]
+name = "construct2-mcp"
+version = "0.1.0"
+description = "MCP server that lets an AI agent fully control the Construct 2 game editor: projects, layouts, objects, events, export."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "IndigoWare" }]
+requires-python = ">=3.11"
+keywords = ["construct2", "construct 2", "mcp", "model context protocol", "game development", "scirra", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Code Generators",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "dukpy>=0.6.0",
+    "pillow>=10",
+    "pywinauto>=0.6.9; sys_platform == 'win32'",
+]
+
+[project.scripts]
+construct2-mcp = "construct2_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
