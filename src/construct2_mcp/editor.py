@@ -54,7 +54,8 @@ def _pids() -> list[int]:
 
 def _is_main(title: str, cls: str) -> bool:
     # the editor frame is an MFC "Afx:" window; message boxes also start with "Construct 2 - "
-    return title.startswith(TITLE_PREFIX) and cls.startswith("Afx:")
+    # (while a project loads the frame can be titled just "Construct 2", so don't require the " - ")
+    return title.startswith("Construct 2") and cls.startswith("Afx:")
 
 
 def _main_window(pid: int):
