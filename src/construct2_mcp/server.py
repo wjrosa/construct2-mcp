@@ -119,6 +119,10 @@ def project_create(folder: str, name: str, template: str = "StandardLandscape16-
         ui.unlink()
     pr = Project(new)
     ops.set_project_settings(pr, {"name": name})
+    # a template carries its own <unique-id>; a new project needs a fresh one, as the editor gives it
+    import random
+    import string
+    pr.root.find("unique-id").text = "".join(random.choices(string.ascii_lowercase + string.digits, k=13))
     pr.save()
     return pr.summary()
 
@@ -147,7 +151,7 @@ def folder_to_capx(project: str, capx: str) -> dict:
 def backups_list(project: str) -> list[dict]:
     """Backups this server made before changing the project's files (one folder per server session)."""
     pr = _project(project)
-    base = backup_root() / (pr.root.findtext("unique-id") or pr.name)
+    base = pr.backup_dir()
     if not base.exists():
         return []
     return [{"session": d.name, "files": [str(f.relative_to(d)) for f in d.rglob("*") if f.is_file()]}
@@ -158,7 +162,7 @@ def backups_list(project: str) -> list[dict]:
 def backup_restore(project: str, session: str | None = None) -> dict:
     """Copy the files saved in a backup session (default: the newest) back over the project."""
     pr = _project(project)
-    base = backup_root() / (pr.root.findtext("unique-id") or pr.name)
+    base = pr.backup_dir()
     sessions = sorted(base.iterdir(), reverse=True) if base.exists() else []
     src = next((s for s in sessions if session in (None, s.name)), None)
     if src is None:

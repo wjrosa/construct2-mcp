@@ -88,11 +88,18 @@ class Project:
         """Copy a file to the session backup folder before its first change."""
         if not path.exists():
             return
-        uid = self.root.findtext("unique-id") or re.sub(r"\W+", "_", self.name)
-        dst = backup_root() / uid / _SESSION / path.relative_to(self.dir)
+        dst = self.backup_dir() / _SESSION / path.relative_to(self.dir)
         if not dst.exists():
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, dst)
+
+    def backup_dir(self) -> Path:
+        """Per-project backup folder. Keyed by name + a hash of the path: projects made from the same
+        template share the template's <unique-id>, so that alone would mix their backups."""
+        import hashlib
+
+        h = hashlib.sha1(str(self.caproj).lower().encode("utf-8")).hexdigest()[:10]
+        return backup_root() / f"{re.sub(r'[^A-Za-z0-9_-]+', '_', self.name)}-{h}"
 
     def save(self) -> list[str]:
         written = []
