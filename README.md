@@ -34,7 +34,7 @@ exception, and it's labeled as such.
 **Claude Code**
 
 ```
-claude mcp add construct2 -- uvx --from git+https://github.com/OWNER/construct2-mcp construct2-mcp
+claude mcp add construct2 -- uvx --from git+https://github.com/wjrosa/construct2-mcp construct2-mcp
 ```
 
 **Claude Desktop / other clients** (`claude_desktop_config.json`):
@@ -44,7 +44,7 @@ claude mcp add construct2 -- uvx --from git+https://github.com/OWNER/construct2-
   "mcpServers": {
     "construct2": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/OWNER/construct2-mcp", "construct2-mcp"]
+      "args": ["--from", "git+https://github.com/wjrosa/construct2-mcp", "construct2-mcp"]
     }
   }
 }
@@ -83,7 +83,7 @@ editor_export       folder="D:/games/Dodge-html5" platform="HTML5 website"
   ? [6401295413349054] Keyboard: On space pressed
   > [3758869385639090] System: Add to (Score, 1)
   [8736377089486879] EVENT
-    ? [6851630112316939] Hero: Compare instance variable (hp, ≤, 0)
+    ? [6851630112316939] Hero: Compare instance variable (hp, â‰¤, 0)
     > [7911252092929822] Hero: Destroy
 ```
 
