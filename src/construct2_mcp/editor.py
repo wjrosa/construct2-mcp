@@ -167,7 +167,12 @@ def find_instance(project_name: str | None = None, pid: int | None = None) -> in
     raise C2Error(f"{len(st)} Construct 2 windows are open; pass pid or project. {[(s['pid'], s.get('project')) for s in st]}")
 
 
-def open_project(caproj: Path, timeout: float = 90) -> dict:
+def _is_progress(d) -> bool:
+    t = d.window_text().lower()
+    return t.startswith(("loading", "exporting", "saving", "packaging"))
+
+
+def open_project(caproj: Path, timeout: float = 300) -> dict:
     caproj = Path(caproj).resolve()
     from .project import Project
 
@@ -184,10 +189,14 @@ def open_project(caproj: Path, timeout: float = 90) -> dict:
         time.sleep(1)
         if p.poll() is not None:
             raise C2Error(f"Construct 2 exited with code {p.returncode} while opening {caproj}")
-        dl = _dialogs(p.pid)
-        if dl and _main_window(p.pid) is None:
-            return {"pid": p.pid, "opened": False, "blocked_by": [_dialog_info(d) for d in dl],
-                    "hint": "Answer the dialog with editor_dialog_click, then call editor_status."}
+        # progress windows ("Loading...") are not questions; anything with buttons is (e.g. "Missing effects:
+        # ... will be removed from the project. Continue?" - answering Yes strips them, so the caller decides)
+        dl = [d for d in _dialogs(p.pid) if not _is_progress(d)]
+        questions = [i for i in (_dialog_info(d) for d in dl) if i["buttons"]]
+        if questions:
+            return {"pid": p.pid, "opened": False, "blocked_by": questions,
+                    "hint": "Construct 2 is asking something before it finishes loading: read it, answer with "
+                            "editor_dialog_click, then call editor_status."}
         win = _main_window(p.pid)
         if win is not None and not win.window_text().startswith(TITLE_PREFIX + "Start page"):
             st = instance_status(p.pid)
