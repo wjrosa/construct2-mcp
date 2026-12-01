@@ -310,6 +310,23 @@ def dialog_set_text(pid: int, value: str, field_index: int = 0, dialog_title: st
 
 
 # ------------------------------------------------------------------- export
+def _post_click(hwnd: int, screen_rect) -> None:
+    """Click the middle of screen_rect inside window hwnd with posted messages (no cursor, no focus)."""
+    pt = wintypes.POINT((screen_rect.left + screen_rect.right) // 2, (screen_rect.top + screen_rect.bottom) // 2)
+    ctypes.windll.user32.ScreenToClient(wintypes.HWND(hwnd), ctypes.byref(pt))
+    lp = ((pt.y & 0xFFFF) << 16) | (pt.x & 0xFFFF)
+    ctypes.windll.user32.PostMessageW(wintypes.HWND(hwnd), 0x0201, 1, lp)  # WM_LBUTTONDOWN, MK_LBUTTON
+    ctypes.windll.user32.PostMessageW(wintypes.HWND(hwnd), 0x0202, 0, lp)  # WM_LBUTTONUP
+
+
+def _platform_description(d) -> str:
+    """The export wizard's description line, which changes when the wizard registers a platform choice."""
+    for c in d.descendants(control_type="Pane"):
+        if c.element_info.automation_id == "1021":
+            return c.window_text()
+    return ""
+
+
 def _page_controls(d) -> dict:
     out: dict = {"title": d.window_text(), "controls": []}
     for c in d.descendants():
@@ -397,7 +414,27 @@ def export(pid: int, folder: str, platform: str = "HTML5 website", minify: bool 
                 _invoke_button(d, "Cancel")
                 raise C2Error(f"Unknown platform {platform!r}. Platforms: "
                               f"{[c['name'] for c in info['controls'] if c['type'] == 'list_item']}")
-            item.select()
+            # Construct 2 only takes the platform from the list's click notification: a UIA select() marks the
+            # item selected but the wizard still exports the previous platform. So scroll the item into view and
+            # post a click to the list control (window messages: no real mouse, no focus change).
+            lst = next(c for c in d.descendants(control_type="List"))
+            for _ in range(5):
+                try:
+                    item.iface_scroll_item.ScrollIntoView()
+                except Exception:
+                    pass
+                time.sleep(0.4)
+                _post_click(lst.handle, item.rectangle())
+                time.sleep(0.6)
+                # (the wizard remembers the last platform, so the description may already be the target's)
+                desc = _platform_description(d)
+                if item.is_selected() and desc and not desc.lower().startswith("select a platform"):
+                    break
+            else:
+                _invoke_button(d, "Cancel")
+                raise C2Error(f"Could not select platform {platform!r} in the export wizard")
+            time.sleep(0.5)
+            info["platform"] = item.window_text()
             info["pressed"] = _invoke_button(d, "Next")
         elif title == "Export options":
             edit = next(c for c in d.descendants(control_type="Edit") if c.element_info.automation_id == "1000")
@@ -406,7 +443,8 @@ def export(pid: int, folder: str, platform: str = "HTML5 website", minify: bool 
             if cb is not None and (cb.get_toggle_state() == 1) != minify:
                 cb.toggle()
             info["applied"] = _apply_options(d, options)
-            info["pressed"] = _invoke_button(d, "Next")
+            # HTML5 continues with Next; NW.js (and others) finish this page with Export
+            info["pressed"] = _invoke_button(d, ("Next", "Export"))
         else:
             buttons = [b.window_text() for b in d.descendants(control_type="Button")]
             info["applied"] = _apply_options(d, options)
