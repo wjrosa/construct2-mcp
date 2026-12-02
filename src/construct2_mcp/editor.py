@@ -180,15 +180,24 @@ def open_project(caproj: Path, timeout: float = 300) -> dict:
     for s in status():
         if (s.get("project") or "").lower() == name.lower():
             return {"already_open": True, **s}
-    # detached, with no inherited handles: the editor must not hold the MCP server's stdio pipe open
+    # detached, with no inherited handles: the editor must not hold the MCP server's stdio pipe open.
+    # Started minimized and NOT activated, then parked off-screen (_park_offscreen): the editor must never
+    # appear in front of the person using the PC or take their focus (2026-12-02: pop-ups interrupted the user).
+    si = subprocess.STARTUPINFO()
+    si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+    si.wShowWindow = 7  # SW_SHOWMINNOACTIVE
     p = subprocess.Popen([str(exe_path()), str(caproj)], cwd=str(exe_path().parent), stdin=subprocess.DEVNULL,
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True, startupinfo=si,
                          creationflags=0x00000008 | 0x00000200)  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
     deadline = time.time() + timeout
+    parked = set()
     while time.time() < deadline:
         time.sleep(1)
         if p.poll() is not None:
             raise C2Error(f"Construct 2 exited with code {p.returncode} while opening {caproj}")
+        for w in [_main_window(p.pid)] + list(_dialogs(p.pid)):
+            if w is not None and w.handle not in parked and _park_offscreen(w.handle):
+                parked.add(w.handle)
         # progress windows ("Loading...") are not questions; anything with buttons is (e.g. "Missing effects:
         # ... will be removed from the project. Continue?" - answering Yes strips them, so the caller decides)
         dl = [d for d in _dialogs(p.pid) if not _is_progress(d)]
@@ -543,6 +552,9 @@ def ui_act(pid: int, name: str, control_type: str | None = None, action: str = "
 
         get_elem_interface(c.element_info.element, "LegacyIAccessible").DoDefaultAction()
     elif action == "double_click":
+        if not foreground_allowed():
+            raise C2Error("double_click moves the real mouse and would interrupt the person using this PC: refused. "
+                          "Use invoke/select/expand, or ask the PC's user to allow it (~/.claude/allow-foreground).")
         c.double_click_input()  # needs real input; only for controls with no pattern
     else:
         raise C2Error("action must be invoke, select, expand, collapse, toggle, set_value, get_value, double_click")
@@ -550,8 +562,50 @@ def ui_act(pid: int, name: str, control_type: str | None = None, action: str = "
     return {"done": action, "control": name, "dialogs": dialogs(pid)}
 
 
+def foreground_allowed() -> bool:
+    """True only while the PC's user has allowed windows to come forward: they created
+    ~/.claude/allow-foreground themselves in the last 2 hours. Automation must never steal focus otherwise."""
+    try:
+        return time.time() - (Path.home() / ".claude" / "allow-foreground").stat().st_mtime < 2 * 3600
+    except OSError:
+        return False
+
+
+def _park_offscreen(hwnd: int) -> bool:
+    """Move a top-level window left of the virtual desktop WITHOUT activating it (restoring it from minimized
+    straight to that spot). UIA patterns keep working there; PrintWindow still photographs it."""
+    if foreground_allowed():
+        return False
+
+    class WINDOWPLACEMENT(ctypes.Structure):
+        _fields_ = [("length", wintypes.UINT), ("flags", wintypes.UINT), ("showCmd", wintypes.UINT),
+                    ("ptMinPosition", wintypes.POINT), ("ptMaxPosition", wintypes.POINT),
+                    ("rcNormalPosition", wintypes.RECT)]
+
+    user32 = ctypes.windll.user32
+    wp = WINDOWPLACEMENT()
+    wp.length = ctypes.sizeof(WINDOWPLACEMENT)
+    if not user32.GetWindowPlacement(hwnd, ctypes.byref(wp)):
+        return False
+    r = wp.rcNormalPosition
+    w, h = max(r.right - r.left, 800), max(r.bottom - r.top, 600)
+    x = user32.GetSystemMetrics(76) - w - 256  # SM_XVIRTUALSCREEN
+    y = user32.GetSystemMetrics(77)            # SM_YVIRTUALSCREEN
+    wp.rcNormalPosition = wintypes.RECT(x, y, x + w, y + h)
+    wp.showCmd = 4  # SW_SHOWNOACTIVATE
+    if not user32.SetWindowPlacement(hwnd, ctypes.byref(wp)):
+        return False
+    # SetWindowPlacement pulls the spot back onto a monitor; SetWindowPos does not clamp.
+    return bool(user32.SetWindowPos(hwnd, None, x, y, 0, 0, 0x0001 | 0x0004 | 0x0010))  # NOSIZE|NOZORDER|NOACTIVATE
+
+
 def send_keys(pid: int, keys: str) -> dict:
-    """Type into the editor. THIS BRINGS CONSTRUCT 2 TO THE FRONT AND USES THE REAL KEYBOARD."""
+    """Type into the editor. THIS BRINGS CONSTRUCT 2 TO THE FRONT AND USES THE REAL KEYBOARD, so it is
+    refused unless the PC's user allowed it (foreground_allowed)."""
+    if not foreground_allowed():
+        raise C2Error("send_keys needs the real keyboard and focus, which would interrupt the person using this "
+                      "PC: refused. Use a UIA action (invoke/select/set_value) or edit the project files instead. "
+                      "Only the PC's user can allow it, by creating ~/.claude/allow-foreground themselves.")
     win = _main_window(pid)
     win.set_focus()
     win.type_keys(keys, pause=0.03)
