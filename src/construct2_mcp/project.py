@@ -129,8 +129,9 @@ class Project:
         if not hasattr(self, "_sids"):
             self._sids = self.all_sids()
         while True:
-            # Construct 2 uses random 15-16 digit ids
-            s = random.randint(10 ** 14, 10 ** 16 - 1)
+            # Construct 2 uses random 15-16 digit ids, but always below 2**53: the runtime reads them
+            # as JavaScript numbers, and a larger sid loses precision (two sids can collapse into one)
+            s = random.randint(10 ** 14, 2 ** 53 - 1)
             if s not in self._sids:
                 self._sids.add(s)
                 return str(s)
