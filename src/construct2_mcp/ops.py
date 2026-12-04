@@ -258,7 +258,9 @@ def add_instance(pr: Project, layout: str, object_name: str, x: float = 0, y: fl
         if png and "width" not in fields and "height" not in fields:
             sw, sh = png_size(png)
             w.find("width").text, w.find("height").text = str(sw), str(sh)
-        w.find("angle").text = "0"
+        angle = w.find("angle")  # 9-patch and some other plugins have no angle in <world>
+        if angle is not None:
+            angle.text = "0"
     insts.append(inst)
     _apply_instance_fields(pr, obj, inst, x=x, y=y, **fields)
     pr.touch(doc)
